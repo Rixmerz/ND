@@ -1,36 +1,35 @@
-# nd-probe: Diseño v0.2
+# nd-probe: Design v0.2
 
-**Propósito:** Detectar en código Python real patrones de indexación donde ND
-sería activable según criterios A1–A5 y N1–N5 definidos en v0.1.
+**Purpose:** Detect patterns in real Python code where ND would be activable according to criteria A1–A5 and N1–N5 defined in v0.1.
 
-**No hace:**
-- Optimizar código
-- Generar código
-- Usar LLVM
-- Agregar criterios nuevos
-- Extender el dominio
+**Does NOT:**
+- Optimize code
+- Generate code
+- Use LLVM
+- Add new criteria
+- Extend the domain
 
-**Restricción:** Implementable en <500 líneas de Python.
+**Constraint:** Implementable in <500 lines of Python.
 
 ---
 
-## 1. Diseño del Ejecutable
+## 1. Executable Design
 
-### 1.1 Interfaz
+### 1.1 Interface
 
 ```
 nd-probe <target> [options]
 
-ARGUMENTOS:
-  <target>           Archivo .py o directorio a analizar
+ARGUMENTS:
+  <target>           .py file or directory to analyze
 
-OPCIONES:
-  --output, -o       Archivo de salida (default: stdout)
-  --format, -f       Formato: json | csv (default: json)
-  --verbose, -v      Mostrar progreso
-  --min-accesses N   Mínimo de accesos para reportar (default: 2)
+OPTIONS:
+  --output, -o       Output file (default: stdout)
+  --format, -f       Format: json | csv (default: json)
+  --verbose, -v      Show progress
+  --min-accesses N   Minimum accesses to report (default: 2)
 
-EJEMPLOS:
+EXAMPLES:
   nd-probe script.py
   nd-probe ./src --output report.json
   nd-probe model.py -f csv -o shapes.csv
@@ -39,27 +38,27 @@ EJEMPLOS:
 ### 1.2 Inputs
 
 ```
-INPUT PRIMARIO: Código fuente Python (.py)
+PRIMARY INPUT: Python source code (.py)
 
-ANÁLISIS:
-  - Parseo con ast.parse() (stdlib, sin dependencias)
-  - Extracción de:
-    1. Llamadas a numpy/torch que crean tensores con shape explícito
-    2. Loops que iteran sobre rangos relacionados con shapes
-    3. Accesos a tensores con índices estructurados
+ANALYSIS:
+  - Parsing with ast.parse() (stdlib, no dependencies)
+  - Extraction of:
+    1. Calls to numpy/torch that create tensors with explicit shape
+    2. Loops that iterate over ranges related to shapes
+    3. Tensor accesses with structured indices
 
-NO ANALIZA:
-  - Código compilado (.pyc, .so)
-  - Shapes dinámicos sin cotas visibles
-  - Código fuera de Python (C extensions, etc.)
+DOES NOT ANALYZE:
+  - Compiled code (.pyc, .so)
+  - Dynamic shapes without visible bounds
+  - Code outside Python (C extensions, etc.)
 ```
 
 ### 1.3 Outputs
 
 ```
-OUTPUT: Reporte de patrones detectados
+OUTPUT: Report of detected patterns
 
-ESTRUCTURA (JSON):
+STRUCTURE (JSON):
 {
   "metadata": {
     "version": "0.2",
@@ -83,56 +82,56 @@ ESTRUCTURA (JSON):
 
 ---
 
-## 2. Algoritmo de Detección
+## 2. Detection Algorithm
 
 ### 2.1 Pipeline
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                      PIPELINE DE nd-probe                            │
+│                      nd-probe PIPELINE                              │
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                      │
 │  [1. FILE DISCOVERY]                                                │
 │       │                                                              │
-│       │  Glob *.py en target                                        │
+│       │  Glob *.py in target                                        │
 │       ▼                                                              │
 │  [2. AST PARSING]                                                   │
 │       │                                                              │
-│       │  ast.parse() cada archivo                                   │
+│       │  ast.parse() each file                                      │
 │       ▼                                                              │
 │  [3. SHAPE EXTRACTION]                                              │
 │       │                                                              │
-│       │  Detectar shapes en llamadas a np.zeros, torch.tensor, etc. │
+│       │  Detect shapes in calls to np.zeros, torch.tensor, etc.     │
 │       ▼                                                              │
 │  [4. LOOP ANALYSIS]                                                 │
 │       │                                                              │
-│       │  Identificar loops que iteran sobre dimensiones             │
+│       │  Identify loops that iterate over dimensions                │
 │       ▼                                                              │
 │  [5. ACCESS PATTERN DETECTION]                                      │
 │       │                                                              │
-│       │  Extraer patrones de acceso T[i,j,k] dentro de loops        │
+│       │  Extract access patterns T[i,j,k] within loops              │
 │       ▼                                                              │
 │  [6. CRITERIA EVALUATION]                                           │
 │       │                                                              │
-│       │  Evaluar A1-A5, N1-N5 para cada patrón                      │
+│       │  Evaluate A1-A5, N1-N5 for each pattern                     │
 │       ▼                                                              │
 │  [7. AGGREGATION]                                                   │
 │       │                                                              │
-│       │  Calcular métricas globales                                  │
+│       │  Calculate global metrics                                   │
 │       ▼                                                              │
 │  [8. VERDICT]                                                       │
 │       │                                                              │
-│       │  Determinar CONTINUE / INCONCLUSIVE / ARCHIVE               │
+│       │  Determine CONTINUE / INCONCLUSIVE / ARCHIVE                │
 │       ▼                                                              │
 │  [OUTPUT]                                                           │
 │                                                                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-### 2.2 Paso 3: Shape Extraction
+### 2.2 Step 3: Shape Extraction
 
 ```python
-# Patrones a detectar en AST:
+# Patterns to detect in AST:
 
 SHAPE_PATTERNS = [
     # NumPy
@@ -150,23 +149,23 @@ SHAPE_PATTERNS = [
     "torch.tensor(...).reshape(shape)",
     "tensor.view(shape)",
 
-    # Anotaciones de tipo
+    # Type annotations
     "Tensor[d1, d2, d3]",
     "NDArray[shape]"
 ]
 
-EXTRACCIÓN:
-  Para cada llamada que matchea:
-    1. Extraer argumentos de shape
-    2. Si son literales → shape conocido
-    3. Si son variables → buscar asignación
-    4. Si no resolvible → marcar como "dynamic"
+EXTRACTION:
+  For each matching call:
+    1. Extract shape arguments
+    2. If literals → known shape
+    3. If variables → search for assignment
+    4. If not resolvable → mark as "dynamic"
 ```
 
-### 2.3 Paso 4: Loop Analysis
+### 2.3 Step 4: Loop Analysis
 
 ```python
-# Detectar loops sobre rangos
+# Detect loops over ranges
 
 LOOP_PATTERNS = [
     "for i in range(n)",
@@ -175,18 +174,18 @@ LOOP_PATTERNS = [
     "for i, j, k in itertools.product(range(a), range(b), range(c))"
 ]
 
-EXTRACCIÓN:
-  Para cada loop:
-    1. Identificar variable de iteración
-    2. Extraer bounds del range
-    3. Si bounds matchea dimensión de tensor conocido → vincular
-    4. Contar niveles de anidamiento
+EXTRACTION:
+  For each loop:
+    1. Identify iteration variable
+    2. Extract range bounds
+    3. If bounds match known tensor dimension → link
+    4. Count nesting levels
 ```
 
-### 2.4 Paso 5: Access Pattern Detection
+### 2.4 Step 5: Access Pattern Detection
 
 ```python
-# Detectar accesos a tensores
+# Detect tensor accesses
 
 ACCESS_PATTERNS = [
     "T[i]",
@@ -196,108 +195,108 @@ ACCESS_PATTERNS = [
     "T[i:j, k]"
 ]
 
-CLASIFICACIÓN:
-  - SEQUENTIAL: índice es variable de loop, incremento +1
-  - STRIDED: índice es variable de loop con stride constante
-  - SLICE: uso de : o rango
-  - RANDOM: índice no predecible
+CLASSIFICATION:
+  - SEQUENTIAL: index is loop variable, increment +1
+  - STRIDED: index is loop variable with constant stride
+  - SLICE: use of : or range
+  - RANDOM: unpredictable index
   - DESTRUCTIVE: boolean indexing, fancy indexing
 ```
 
-### 2.5 Paso 6: Criteria Evaluation
+### 2.5 Step 6: Criteria Evaluation
 
 ```
-Para cada patrón (shape, loop, access) detectado:
+For each detected pattern (shape, loop, access):
 
-EVALUAR CRITERIOS POSITIVOS:
+EVALUATE POSITIVE CRITERIA:
 ┌──────┬─────────────────────────────────────────────────┬───────────┐
-│ Crit │ Condición                                        │ Evaluación│
+│ Crit │ Condition                                        │ Evaluation│
 ├──────┼─────────────────────────────────────────────────┼───────────┤
-│ A1   │ ∃ dⱼ que no es potencia de 2                    │ factorize │
+│ A1   │ ∃ dⱼ that is not a power of 2                   │ factorize │
 │ A2   │ access_type ∈ {SEQUENTIAL, STRIDED, SLICE}      │ pattern   │
 │ A3   │ estimated_accesses ≥ 2                          │ loop bound│
 │ A4   │ access_type ≠ DESTRUCTIVE                       │ pattern   │
-│ A5   │ shape es literal o variable con valor conocido  │ resolution│
+│ A5   │ shape is literal or variable with known value   │ resolution│
 └──────┴─────────────────────────────────────────────────┴───────────┘
 
-EVALUAR CRITERIOS NEGATIVOS:
+EVALUATE NEGATIVE CRITERIA:
 ┌──────┬─────────────────────────────────────────────────┬───────────┐
-│ Crit │ Condición                                        │ Evaluación│
+│ Crit │ Condition                                        │ Evaluation│
 ├──────┼─────────────────────────────────────────────────┼───────────┤
-│ N1   │ ∀ dⱼ es potencia de 2                           │ factorize │
-│ N2   │ acceso único (no en loop o loop bound = 1)     │ context   │
-│ N3   │ shape dinámico sin cota visible                 │ resolution│
+│ N1   │ ∀ dⱼ is power of 2                              │ factorize │
+│ N2   │ single access (not in loop or loop bound = 1)  │ context   │
+│ N3   │ dynamic shape without visible bounds            │ resolution│
 │ N4   │ access_type = DESTRUCTIVE                       │ pattern   │
-│ N5   │ (no evaluable sin costo real, asumir false)    │ skip      │
+│ N5   │ (not evaluable without real cost, assume false)│ skip      │
 └──────┴─────────────────────────────────────────────────┴───────────┘
 
-DECISIÓN:
+DECISION:
   nd_activable = (A1 ∧ A2 ∧ A3 ∧ A4 ∧ A5) ∧ ¬(N1 ∨ N2 ∨ N3 ∨ N4)
 ```
 
 ---
 
-## 3. Métricas a Recolectar
+## 3. Metrics to Collect
 
-### 3.1 Métricas por Archivo
+### 3.1 Per-File Metrics
 
-| Métrica | Tipo | Descripción |
-|---------|------|-------------|
-| `file_path` | string | Ruta del archivo |
-| `lines_of_code` | int | Líneas totales |
-| `shapes_detected` | int | Shapes extraídos |
-| `loops_detected` | int | Loops relevantes |
-| `accesses_detected` | int | Accesos a tensores |
+| Metric | Type | Description |
+|--------|------|-------------|
+| `file_path` | string | File path |
+| `lines_of_code` | int | Total lines |
+| `shapes_detected` | int | Extracted shapes |
+| `loops_detected` | int | Relevant loops |
+| `accesses_detected` | int | Tensor accesses |
 
-### 3.2 Métricas por Patrón
+### 3.2 Per-Pattern Metrics
 
-| Métrica | Tipo | Descripción |
-|---------|------|-------------|
-| `pattern_id` | string | Identificador único |
-| `file` | string | Archivo donde se encontró |
-| `line` | int | Línea del código |
-| `shape` | int[] \| "dynamic" | Shape detectado |
-| `shape_source` | string | Cómo se determinó el shape |
-| `dimensions` | int | Número de dimensiones |
-| `factors` | dict | Factorización de cada dimensión |
-| `has_non_power_of_2` | bool | ¿Tiene factor no-2? |
+| Metric | Type | Description |
+|--------|------|-------------|
+| `pattern_id` | string | Unique identifier |
+| `file` | string | File where found |
+| `line` | int | Code line |
+| `shape` | int[] \| "dynamic" | Detected shape |
+| `shape_source` | string | How shape was determined |
+| `dimensions` | int | Number of dimensions |
+| `factors` | dict | Factorization of each dimension |
+| `has_non_power_of_2` | bool | Has non-2 factor? |
 | `access_type` | enum | SEQUENTIAL\|STRIDED\|SLICE\|RANDOM\|DESTRUCTIVE |
-| `loop_depth` | int | Niveles de anidamiento |
-| `estimated_accesses` | int \| "unknown" | Accesos estimados |
-| `criteria_passed` | string[] | Lista de A1-A5 que pasan |
-| `criteria_failed` | string[] | Lista de N1-N5 que aplican |
-| `nd_activable` | bool | Resultado final |
-| `rejection_reason` | string \| null | Por qué no activa |
+| `loop_depth` | int | Nesting levels |
+| `estimated_accesses` | int \| "unknown" | Estimated accesses |
+| `criteria_passed` | string[] | List of A1-A5 that pass |
+| `criteria_failed` | string[] | List of N1-N5 that apply |
+| `nd_activable` | bool | Final result |
+| `rejection_reason` | string \| null | Why not activated |
 
-### 3.3 Métricas Globales
+### 3.3 Global Metrics
 
-| Métrica | Tipo | Descripción |
-|---------|------|-------------|
-| `total_files` | int | Archivos analizados |
-| `total_lines` | int | Líneas analizadas |
-| `total_shapes` | int | Shapes detectados |
-| `shapes_static` | int | Shapes resueltos estáticamente |
-| `shapes_dynamic` | int | Shapes no resueltos |
-| `total_patterns` | int | Patrones de acceso |
-| `nd_activable_count` | int | Patrones donde ND aplicaría |
-| `nd_rejected_count` | int | Patrones rechazados |
+| Metric | Type | Description |
+|--------|------|-------------|
+| `total_files` | int | Files analyzed |
+| `total_lines` | int | Lines analyzed |
+| `total_shapes` | int | Shapes detected |
+| `shapes_static` | int | Statically resolved shapes |
+| `shapes_dynamic` | int | Unresolved shapes |
+| `total_patterns` | int | Access patterns |
+| `nd_activable_count` | int | Patterns where ND would apply |
+| `nd_rejected_count` | int | Rejected patterns |
 | `activation_rate` | float | nd_activable / total_patterns |
-| `non_power_of_2_rate` | float | shapes con factor no-2 / total |
+| `non_power_of_2_rate` | float | shapes with non-2 factor / total |
 
-### 3.4 Distribución de Rechazos
+### 3.4 Rejection Distribution
 
-| Métrica | Tipo | Descripción |
-|---------|------|-------------|
-| `rejected_by_N1` | int | Rechazos por shape todo potencia de 2 |
-| `rejected_by_N2` | int | Rechazos por acceso único |
-| `rejected_by_N3` | int | Rechazos por shape dinámico |
-| `rejected_by_N4` | int | Rechazos por operación destructora |
+| Metric | Type | Description |
+|--------|------|-------------|
+| `rejected_by_N1` | int | Rejections for all-power-of-2 shape |
+| `rejected_by_N2` | int | Rejections for single access |
+| `rejected_by_N3` | int | Rejections for dynamic shape |
+| `rejected_by_N4` | int | Rejections for destructive operation |
 
 ---
 
-## 4. Ejemplo de Output
+## 4. Output Example
 
-### 4.1 Output JSON
+### 4.1 JSON Output
 
 ```json
 {
@@ -414,7 +413,7 @@ DECISIÓN:
 }
 ```
 
-### 4.2 Output CSV (simplificado)
+### 4.2 CSV Output (simplified)
 
 ```csv
 pattern_id,file,line,shape,has_non_power_of_2,access_type,estimated_accesses,nd_activable,rejection_reason
@@ -426,47 +425,47 @@ P004,models/attention.py,89,dynamic,null,SEQUENTIAL,unknown,false,N3
 
 ---
 
-## 5. Criterio de Decisión: ND Muere vs Continúa
+## 5. Decision Criteria: ND Dies vs Continues
 
-### 5.1 Umbrales
-
-```
-UMBRAL_MINIMO_ACTIVACION = 0.10  (10%)
-UMBRAL_MINIMO_NON_POWER_2 = 0.10  (10%)
-UMBRAL_MINIMO_PATTERNS = 20
-```
-
-### 5.2 Lógica de Decisión
+### 5.1 Thresholds
 
 ```
-FUNCIÓN compute_verdict(summary):
+MINIMUM_ACTIVATION_THRESHOLD = 0.10  (10%)
+MINIMUM_NON_POWER_2_THRESHOLD = 0.10  (10%)
+MINIMUM_PATTERNS_THRESHOLD = 20
+```
 
-  # Datos insuficientes
-  IF summary.total_patterns < UMBRAL_MINIMO_PATTERNS:
+### 5.2 Decision Logic
+
+```
+FUNCTION compute_verdict(summary):
+
+  # Insufficient data
+  IF summary.total_patterns < MINIMUM_PATTERNS_THRESHOLD:
     RETURN {
       decision: "INCONCLUSIVE",
       rationale: "Insufficient patterns detected",
       recommendation: "Analyze larger codebase"
     }
 
-  # ND no aplica: todos los shapes son potencia de 2
-  IF summary.non_power_of_2_rate < UMBRAL_MINIMO_NON_POWER_2:
+  # ND does not apply: all shapes are powers of 2
+  IF summary.non_power_of_2_rate < MINIMUM_NON_POWER_2_THRESHOLD:
     RETURN {
       decision: "ARCHIVE",
       rationale: f"Only {summary.non_power_of_2_rate*100:.1f}% shapes have non-power-of-2 factors",
       recommendation: "ND hypothesis not supported by real code"
     }
 
-  # ND no aplica: muy pocos patrones activables
-  IF summary.activation_rate < UMBRAL_MINIMO_ACTIVACION:
+  # ND does not apply: too few activable patterns
+  IF summary.activation_rate < MINIMUM_ACTIVATION_THRESHOLD:
     RETURN {
       decision: "ARCHIVE",
       rationale: f"Only {summary.activation_rate*100:.1f}% patterns would activate ND",
       recommendation: "ND applicability too narrow"
     }
 
-  # ND tiene potencial
-  IF summary.activation_rate >= UMBRAL_MINIMO_ACTIVACION:
+  # ND has potential
+  IF summary.activation_rate >= MINIMUM_ACTIVATION_THRESHOLD:
     confidence = "HIGH" if summary.activation_rate > 0.30 else "MEDIUM"
     RETURN {
       decision: "CONTINUE",
@@ -476,129 +475,129 @@ FUNCIÓN compute_verdict(summary):
     }
 ```
 
-### 5.3 Tabla de Decisión
+### 5.3 Decision Table
 
-| Condición | Decisión | Acción |
+| Condition | Decision | Action |
 |-----------|----------|--------|
-| `total_patterns < 20` | INCONCLUSIVE | Analizar más código |
-| `non_power_of_2_rate < 10%` | ARCHIVE | Hipótesis refutada |
-| `activation_rate < 10%` | ARCHIVE | Aplicabilidad insuficiente |
-| `activation_rate ≥ 10%` | CONTINUE | Proceder a E1 |
-| `activation_rate ≥ 30%` | CONTINUE (HIGH) | Fuerte evidencia |
+| `total_patterns < 20` | INCONCLUSIVE | Analyze more code |
+| `non_power_of_2_rate < 10%` | ARCHIVE | Hypothesis refuted |
+| `activation_rate < 10%` | ARCHIVE | Insufficient applicability |
+| `activation_rate >= 10%` | CONTINUE | Proceed to E1 |
+| `activation_rate >= 30%` | CONTINUE (HIGH) | Strong evidence |
 
-### 5.4 Interpretación de Verdicts
+### 5.4 Verdict Interpretation
 
 ```
 ARCHIVE:
-  ND v0.2 termina. El análisis de código real no soporta la hipótesis.
-  Documentar hallazgos y cerrar proyecto.
+  ND v0.2 ends. Real code analysis does not support the hypothesis.
+  Document findings and close project.
 
 INCONCLUSIVE:
-  Datos insuficientes. Buscar codebase más grande o más representativo.
-  No tomar decisión hasta tener suficientes patrones.
+  Insufficient data. Look for larger or more representative codebase.
+  Do not make decision until there are sufficient patterns.
 
 CONTINUE:
-  La hipótesis tiene soporte en código real.
-  Proceder a siguiente validación (E1: costo de hardware).
+  The hypothesis has support in real code.
+  Proceed to next validation (E1: hardware cost).
 ```
 
 ---
 
-## 6. Estructura de Implementación
+## 6. Implementation Structure
 
-### 6.1 Módulos
+### 6.1 Modules
 
 ```
 nd_probe/
-├── __main__.py          # CLI entry point (~50 líneas)
-├── parser.py            # AST parsing y extracción (~150 líneas)
-├── analyzer.py          # Evaluación de criterios (~100 líneas)
-├── factors.py           # Factorización de enteros (~30 líneas)
-├── reporter.py          # Generación de output (~80 líneas)
-└── verdict.py           # Lógica de decisión (~40 líneas)
+├── __main__.py          # CLI entry point (~50 lines)
+├── parser.py            # AST parsing and extraction (~150 lines)
+├── analyzer.py          # Criteria evaluation (~100 lines)
+├── factors.py           # Integer factorization (~30 lines)
+├── reporter.py          # Output generation (~80 lines)
+└── verdict.py           # Decision logic (~40 lines)
 
-Total estimado: ~450 líneas
+Estimated total: ~450 lines
 ```
 
-### 6.2 Dependencias
+### 6.2 Dependencies
 
 ```
 STDLIB ONLY:
   - ast (parsing)
   - json (output)
-  - csv (output alternativo)
+  - csv (alternative output)
   - pathlib (file discovery)
   - argparse (CLI)
-  - dataclasses (estructuras)
+  - dataclasses (structures)
 
-NO DEPENDENCIAS EXTERNAS
+NO EXTERNAL DEPENDENCIES
 ```
 
-### 6.3 Limitaciones Conocidas
+### 6.3 Known Limitations
 
 ```
-L1: Solo analiza código Python
-    No detecta shapes en C extensions, Cython, etc.
+L1: Only analyzes Python code
+    Does not detect shapes in C extensions, Cython, etc.
 
-L2: Resolución de shapes limitada
-    Solo resuelve literales y asignaciones simples.
-    No hace análisis de flujo de datos completo.
+L2: Limited shape resolution
+    Only resolves literals and simple assignments.
+    Does not perform complete data flow analysis.
 
-L3: Estimación de accesos aproximada
-    Usa bounds de loops cuando están disponibles.
-    "unknown" para casos complejos.
+L3: Approximate access estimation
+    Uses loop bounds when available.
+    "unknown" for complex cases.
 
-L4: No detecta todos los patrones
-    Heurísticas basadas en patrones comunes.
-    Puede haber falsos negativos.
-```
-
----
-
-## 7. Criterio de Éxito de nd-probe
-
-```
-nd-probe es exitoso si:
-
-1. EJECUTABLE
-   □ Corre sin errores en codebases reales (NumPy, PyTorch tutorials)
-   □ Completa análisis en tiempo razonable (<1 min para 10K líneas)
-
-2. INFORMATIVO
-   □ Detecta ≥50% de shapes explícitos en código analizado
-   □ Clasifica correctamente patrones de acceso
-
-3. DECISIVO
-   □ Produce verdict CONTINUE o ARCHIVE (no siempre INCONCLUSIVE)
-   □ El verdict es reproducible (determinista)
-
-4. ACCIONABLE
-   □ Si ARCHIVE: provee evidencia clara de por qué ND no aplica
-   □ Si CONTINUE: provee métricas para siguiente fase (E1)
+L4: Does not detect all patterns
+    Heuristics based on common patterns.
+    May have false negatives.
 ```
 
 ---
 
-## 8. Próximo Paso
+## 7. Success Criteria for nd-probe
 
 ```
-SI este diseño es aprobado:
-  → Implementar nd-probe (~450 líneas Python)
-  → Ejecutar sobre codebase de referencia
-  → Obtener verdict
+nd-probe is successful if:
 
-SI verdict = CONTINUE:
-  → Proceder a E1 (validación de costo de hardware)
+1. EXECUTABLE
+   □ Runs without errors on real codebases (NumPy, PyTorch tutorials)
+   □ Completes analysis in reasonable time (<1 min for 10K lines)
 
-SI verdict = ARCHIVE:
-  → Documentar hallazgos
-  → Cerrar ND con aprendizajes
+2. INFORMATIVE
+   □ Detects ≥50% of explicit shapes in analyzed code
+   □ Correctly classifies access patterns
+
+3. DECISIVE
+   □ Produces CONTINUE or ARCHIVE verdict (not always INCONCLUSIVE)
+   □ Verdict is reproducible (deterministic)
+
+4. ACTIONABLE
+   □ If ARCHIVE: provides clear evidence of why ND does not apply
+   □ If CONTINUE: provides metrics for next phase (E1)
 ```
 
 ---
 
-## Control de Versiones
+## 8. Next Step
 
-| Versión | Fecha | Cambios |
-|---------|-------|---------|
-| v0.2-design | 2026-01 | Diseño inicial de nd-probe |
+```
+IF this design is approved:
+  → Implement nd-probe (~450 lines Python)
+  → Execute on reference codebase
+  → Obtain verdict
+
+IF verdict = CONTINUE:
+  → Proceed to E1 (hardware cost validation)
+
+IF verdict = ARCHIVE:
+  → Document findings
+  → Close ND with learnings
+```
+
+---
+
+## Version Control
+
+| Version | Date | Changes |
+|---------|------|---------|
+| v0.2-design | 2026-01 | Initial nd-probe design |

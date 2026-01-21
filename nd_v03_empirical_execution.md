@@ -1,89 +1,89 @@
-# ND v0.3: Ejecución Empírica
+# ND v0.3: Empirical Execution
 
 ---
 
-## 1. Codebases Seleccionadas
+## 1. Selected Codebases
 
-### Nivel 1: Controlado
+### Level 1: Controlled
 
-**Codebase:** `numpy/numpy` - directorio `numpy/core/tests/`
+**Codebase:** `numpy/numpy` - directory `numpy/core/tests/`
 
 ```
 URL: https://github.com/numpy/numpy
 Path: numpy/core/tests/
-Razón: Tests unitarios con shapes explícitos y patrones predecibles
-Tamaño estimado: ~50 archivos, ~15K líneas
+Reason: Unit tests with explicit shapes and predictable patterns
+Estimated size: ~50 files, ~15K lines
 ```
 
-### Nivel 2: Semi-Real
+### Level 2: Semi-Real
 
-**Codebase:** `pytorch/tutorials` - tutoriales oficiales
+**Codebase:** `pytorch/tutorials` - official tutorials
 
 ```
 URL: https://github.com/pytorch/tutorials
 Path: beginner_source/, intermediate_source/
-Razón: Código didáctico pero con patrones reales de ML
-Tamaño estimado: ~30 archivos, ~10K líneas
+Reason: Didactic code but with realistic ML patterns
+Estimated size: ~30 files, ~10K lines
 ```
 
-### Nivel 3: Real
+### Level 3: Real
 
-**Codebase:** `huggingface/transformers` - directorio `src/transformers/models/`
+**Codebase:** `huggingface/transformers` - directory `src/transformers/models/`
 
 ```
 URL: https://github.com/huggingface/transformers
 Path: src/transformers/models/bert/, src/transformers/models/gpt2/
-Razón: Código de producción usado en industria
-Tamaño estimado: ~20 archivos, ~8K líneas
+Reason: Production code used in industry
+Estimated size: ~20 files, ~8K lines
 ```
 
 ---
 
-## 2. Protocolo de Ejecución
+## 2. Execution Protocol
 
-### 2.1 Secuencia
+### 2.1 Sequence
 
 ```
-NIVEL 1 (Controlado)
+LEVEL 1 (Controlled)
     │
-    ├─ Ejecutar nd-probe
-    ├─ Recolectar métricas
-    ├─ Evaluar umbrales
+    ├─ Execute nd-probe
+    ├─ Collect metrics
+    ├─ Evaluate thresholds
     │
-    ├─ SI FALLA → ARCHIVE (pero continuar a Nivel 2 para datos)
-    └─ SI PASA  → Continuar a Nivel 2
+    ├─ IF FAILS → ARCHIVE (but continue to Level 2 for data)
+    └─ IF PASSES → Continue to Level 2
 
-NIVEL 2 (Semi-Real)
+LEVEL 2 (Semi-Real)
     │
-    ├─ Ejecutar nd-probe
-    ├─ Recolectar métricas
-    ├─ Evaluar umbrales
+    ├─ Execute nd-probe
+    ├─ Collect metrics
+    ├─ Evaluate thresholds
     │
-    ├─ SI FALLA → ARCHIVE (definitivo, sin mitigaciones)
-    └─ SI PASA  → Continuar a Nivel 3
+    ├─ IF FAILS → ARCHIVE (definitive, no mitigations)
+    └─ IF PASSES → Continue to Level 3
 
-NIVEL 3 (Real)
+LEVEL 3 (Real)
     │
-    ├─ Ejecutar nd-probe
-    ├─ Recolectar métricas
-    ├─ Evaluar umbrales
+    ├─ Execute nd-probe
+    ├─ Collect metrics
+    ├─ Evaluate thresholds
     │
-    ├─ SI FALLA → ARCHIVE (definitivo, sin mitigaciones)
-    └─ SI PASA  → CONTINUE a fase E1
+    ├─ IF FAILS → ARCHIVE (definitive, no mitigations)
+    └─ IF PASSES → CONTINUE to phase E1
 ```
 
-### 2.2 Comandos de Ejecución
+### 2.2 Execution Commands
 
 ```bash
-# Nivel 1
+# Level 1
 git clone --depth 1 https://github.com/numpy/numpy /tmp/numpy
 python3 -m nd_probe /tmp/numpy/numpy/core/tests -o nd_v03_level1.json
 
-# Nivel 2
+# Level 2
 git clone --depth 1 https://github.com/pytorch/tutorials /tmp/pytorch-tutorials
 python3 -m nd_probe /tmp/pytorch-tutorials -o nd_v03_level2.json
 
-# Nivel 3
+# Level 3
 git clone --depth 1 https://github.com/huggingface/transformers /tmp/transformers
 python3 -m nd_probe /tmp/transformers/src/transformers/models/bert \
                     /tmp/transformers/src/transformers/models/gpt2 \
@@ -92,40 +92,40 @@ python3 -m nd_probe /tmp/transformers/src/transformers/models/bert \
 
 ---
 
-## 3. Métricas a Recolectar
+## 3. Metrics to Collect
 
-### 3.1 Métricas por Nivel
+### 3.1 Per-Level Metrics
 
-| Métrica | Tipo | Descripción |
-|---------|------|-------------|
-| `files_analyzed` | int | Archivos Python analizados |
-| `lines_analyzed` | int | Líneas de código totales |
-| `shapes_detected` | int | Shapes extraídos |
-| `shapes_static` | int | Shapes resueltos estáticamente |
-| `shapes_dynamic` | int | Shapes no resolubles |
-| `patterns_total` | int | Patrones de acceso detectados |
-| `patterns_activable` | int | Patrones donde ND aplicaría |
-| `patterns_rejected` | int | Patrones rechazados |
+| Metric | Type | Description |
+|--------|------|-------------|
+| `files_analyzed` | int | Python files analyzed |
+| `lines_analyzed` | int | Total lines of code |
+| `shapes_detected` | int | Extracted shapes |
+| `shapes_static` | int | Statically resolved shapes |
+| `shapes_dynamic` | int | Unresolvable shapes |
+| `patterns_total` | int | Access patterns detected |
+| `patterns_activable` | int | Patterns where ND would apply |
+| `patterns_rejected` | int | Rejected patterns |
 | `activation_rate` | float | patterns_activable / patterns_total |
-| `non_power_of_2_rate` | float | shapes con factor no-2 / shapes_static |
-| `rejection_N1` | int | Rechazos por "todo potencia de 2" |
-| `rejection_N2` | int | Rechazos por "acceso único" |
-| `rejection_N3` | int | Rechazos por "shape dinámico" |
-| `rejection_N4` | int | Rechazos por "operación destructora" |
+| `non_power_of_2_rate` | float | shapes with non-2 factor / shapes_static |
+| `rejection_N1` | int | Rejections for "all powers of 2" |
+| `rejection_N2` | int | Rejections for "single access" |
+| `rejection_N3` | int | Rejections for "dynamic shape" |
+| `rejection_N4` | int | Rejections for "destructive operation" |
 
-### 3.2 Métricas Agregadas (Cross-Level)
+### 3.2 Aggregate Metrics (Cross-Level)
 
-| Métrica | Fórmula |
-|---------|---------|
-| `total_patterns` | Σ patterns_total (niveles 1-3) |
-| `total_activable` | Σ patterns_activable (niveles 1-3) |
+| Metric | Formula |
+|--------|---------|
+| `total_patterns` | Σ patterns_total (levels 1-3) |
+| `total_activable` | Σ patterns_activable (levels 1-3) |
 | `global_activation_rate` | total_activable / total_patterns |
-| `global_non_power_of_2_rate` | Σ shapes no-2 / Σ shapes_static |
+| `global_non_power_of_2_rate` | Σ non-2 shapes / Σ shapes_static |
 | `consistency_score` | 1 - stddev(activation_rates) / mean(activation_rates) |
 
 ---
 
-## 4. Formato del Reporte Final
+## 4. Final Report Format
 
 ```json
 {
@@ -172,27 +172,27 @@ python3 -m nd_probe /tmp/transformers/src/transformers/models/bert \
 
 ---
 
-## 5. Umbrales Finales
+## 5. Final Thresholds
 
-### 5.1 Umbrales por Nivel
+### 5.1 Per-Level Thresholds
 
-| Umbral | Valor | Aplica a |
-|--------|-------|----------|
-| `MIN_PATTERNS` | 20 | Cada nivel |
-| `MIN_ACTIVATION_RATE` | 0.10 (10%) | Cada nivel |
-| `MIN_NON_POWER_OF_2_RATE` | 0.10 (10%) | Cada nivel |
+| Threshold | Value | Applies to |
+|-----------|-------|------------|
+| `MIN_PATTERNS` | 20 | Each level |
+| `MIN_ACTIVATION_RATE` | 0.10 (10%) | Each level |
+| `MIN_NON_POWER_OF_2_RATE` | 0.10 (10%) | Each level |
 
-### 5.2 Umbrales Agregados
+### 5.2 Aggregate Thresholds
 
-| Umbral | Valor | Descripción |
-|--------|-------|-------------|
-| `GLOBAL_MIN_ACTIVATION` | 0.10 (10%) | Tasa global mínima |
-| `MIN_CONSISTENCY` | 0.50 | Consistencia entre niveles |
+| Threshold | Value | Description |
+|-----------|-------|-------------|
+| `GLOBAL_MIN_ACTIVATION` | 0.10 (10%) | Minimum global rate |
+| `MIN_CONSISTENCY` | 0.50 | Consistency across levels |
 
-### 5.3 Lógica de Decisión
+### 5.3 Decision Logic
 
 ```
-FUNCIÓN evaluate_level(metrics):
+FUNCTION evaluate_level(metrics):
     IF metrics.patterns_total < MIN_PATTERNS:
         RETURN "INCONCLUSIVE"
 
@@ -205,9 +205,9 @@ FUNCIÓN evaluate_level(metrics):
     RETURN "PASS"
 
 
-FUNCIÓN final_decision(level_results, aggregate):
-    # Nivel 1 puede fallar sin archivar (datos de referencia)
-    # Niveles 2 y 3 son decisivos
+FUNCTION final_decision(level_results, aggregate):
+    # Level 1 can fail without archiving (reference data)
+    # Levels 2 and 3 are decisive
 
     IF level_results[2] == "FAIL":
         RETURN {
@@ -251,57 +251,57 @@ FUNCIÓN final_decision(level_results, aggregate):
 
 ---
 
-## 6. Criterios de ARCHIVE (Sin Mitigaciones)
+## 6. ARCHIVE Criteria (No Mitigations)
 
-Si ND falla en Nivel 2 o 3, el proyecto se archiva. No se permite:
+If ND fails at Level 2 or 3, the project is archived. The following are NOT permitted:
 
-| Prohibido | Razón |
-|-----------|-------|
-| Ajustar umbrales | Sería p-hacking |
-| Cambiar codebases | Sería cherry-picking |
-| Modificar criterios A/N | Invalidaría v0.1 |
-| Proponer "versión simplificada" | Scope creep |
-| Sugerir "casos especiales" | Pérdida de generalidad |
+| Prohibited | Reason |
+|------------|--------|
+| Adjust thresholds | Would be p-hacking |
+| Change codebases | Would be cherry-picking |
+| Modify A/N criteria | Would invalidate v0.1 |
+| Propose "simplified version" | Scope creep |
+| Suggest "special cases" | Loss of generality |
 
-### Acción en caso de ARCHIVE
+### Action on ARCHIVE
 
 ```
-1. Documentar resultados completos
-2. Publicar reporte final con datos crudos
-3. Escribir post-mortem de aprendizajes
-4. Cerrar proyecto ND
-5. No continuar desarrollo
+1. Document complete results
+2. Publish final report with raw data
+3. Write post-mortem of learnings
+4. Close ND project
+5. Do not continue development
 ```
 
 ---
 
-## 7. Criterios de CONTINUE
+## 7. CONTINUE Criteria
 
-Si ND pasa todos los niveles:
+If ND passes all levels:
 
 ```
-Requisitos cumplidos:
-  □ Nivel 1 (controlado): activation_rate ≥ 10%
-  □ Nivel 2 (semi-real): activation_rate ≥ 10%
-  □ Nivel 3 (real): activation_rate ≥ 10%
+Requirements met:
+  □ Level 1 (controlled): activation_rate ≥ 10%
+  □ Level 2 (semi-real): activation_rate ≥ 10%
+  □ Level 3 (real): activation_rate ≥ 10%
   □ Global: activation_rate ≥ 10%
-  □ Consistencia: ≥ 50%
+  □ Consistency: ≥ 50%
 
-Siguiente fase: E1 (Validación de costo de hardware)
-  - Medir costo real de div/mod en CPUs específicos
-  - Validar modelo de costo de ND
+Next phase: E1 (Hardware cost validation)
+  - Measure real div/mod cost on specific CPUs
+  - Validate ND cost model
 ```
 
 ---
 
-## 8. Estado
+## 8. Status
 
 ```
-ND v0.3 - Ejecución Empírica
+ND v0.3 - Empirical Execution
 
-Codebases seleccionadas: 3
-Umbrales definidos: Finales (no modificables)
-Protocolo: Secuencial con fail-fast en niveles 2-3
+Codebases selected: 3
+Thresholds defined: Final (non-modifiable)
+Protocol: Sequential with fail-fast on levels 2-3
 
-Próximo paso: Ejecutar nd-probe sobre codebases
+Next step: Execute nd-probe on codebases
 ```
