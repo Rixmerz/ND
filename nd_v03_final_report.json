@@ -1,0 +1,83 @@
+{
+  "version": "0.3",
+  "execution_date": "2026-01-21",
+
+  "levels": {
+    "level_1_controlled": {
+      "codebase": "numpy/numpy/_core/tests",
+      "files_analyzed": 70,
+      "lines_analyzed": 62080,
+      "patterns_total": 3556,
+      "shapes_static": 1861,
+      "shapes_dynamic": 1695,
+      "patterns_activable": 184,
+      "activation_rate": 0.052,
+      "non_power_of_2_rate": 0.414,
+      "rejection_distribution": {
+        "N1_all_power_of_2": "not_reported",
+        "N2_single_access": "not_reported",
+        "N3_dynamic_shape": "not_reported",
+        "N4_destructive_op": "not_reported"
+      },
+      "level_verdict": "FAIL",
+      "failure_reason": "activation_rate 5.2% < 10% threshold"
+    },
+    "level_2_semi_real": {
+      "codebase": "pytorch/tutorials",
+      "files_analyzed": 152,
+      "lines_analyzed": 47797,
+      "patterns_total": 724,
+      "shapes_static": 185,
+      "shapes_dynamic": 539,
+      "patterns_activable": 24,
+      "activation_rate": 0.033,
+      "non_power_of_2_rate": 0.228,
+      "rejection_distribution": {
+        "N1_all_power_of_2": "not_reported",
+        "N2_single_access": "not_reported",
+        "N3_dynamic_shape": "not_reported",
+        "N4_destructive_op": "not_reported"
+      },
+      "level_verdict": "FAIL",
+      "failure_reason": "activation_rate 3.3% < 10% threshold"
+    },
+    "level_3_real": {
+      "codebase": "huggingface/transformers (bert + gpt2)",
+      "files_analyzed": 13,
+      "lines_analyzed": 4509,
+      "patterns_total": 114,
+      "shapes_static": 0,
+      "shapes_dynamic": 114,
+      "patterns_activable": 0,
+      "activation_rate": 0.0,
+      "non_power_of_2_rate": 0.0,
+      "rejection_distribution": {
+        "N1_all_power_of_2": 0,
+        "N2_single_access": "not_reported",
+        "N3_dynamic_shape": 114,
+        "N4_destructive_op": 0
+      },
+      "level_verdict": "FAIL",
+      "failure_reason": "non_power_of_2_rate 0.0% < 10% threshold; all shapes dynamic"
+    }
+  },
+
+  "aggregate": {
+    "total_files": 235,
+    "total_lines": 114386,
+    "total_patterns": 4394,
+    "total_shapes_static": 2046,
+    "total_shapes_dynamic": 2348,
+    "total_activable": 208,
+    "global_activation_rate": 0.047,
+    "global_non_power_of_2_rate": 0.303
+  },
+
+  "final_verdict": {
+    "decision": "ARCHIVE",
+    "failed_at_level": 2,
+    "all_levels_failed": true,
+    "rationale": "All three levels failed to meet activation_rate threshold (10%). Level 1: 5.2%, Level 2: 3.3%, Level 3: 0.0%. Global rate: 4.7%.",
+    "recommendation": "ND hypothesis not supported by empirical analysis of real codebases. Archive project."
+  }
+}

@@ -1,0 +1,1118 @@
+{
+  "metadata": {
+    "version": "0.2",
+    "timestamp": "2026-01-21T13:34:37.292481+00:00",
+    "target": "/tmp/transformers/src/transformers/models/gpt2",
+    "files_analyzed": 5,
+    "lines_analyzed": 1788
+  },
+  "summary": {
+    "total_shapes": 49,
+    "shapes_static": 0,
+    "shapes_dynamic": 49,
+    "total_patterns": 49,
+    "nd_activable_count": 0,
+    "nd_rejected_count": 49,
+    "activation_rate": 0.0,
+    "non_power_of_2_rate": 0.0,
+    "rejection_distribution": {
+      "N1_all_power_of_2": 0,
+      "N2_single_access": 36,
+      "N3_dynamic_shape": 49,
+      "N4_destructive_op": 1
+    }
+  },
+  "patterns": [
+    {
+      "pattern_id": "P001",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/tokenization_gpt2.py",
+      "line": 96,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P002",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/tokenization_gpt2.py",
+      "line": 97,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P003",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 77,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P004",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 185,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P005",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 248,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P006",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 193,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P007",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 193,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P008",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 278,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P009",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 281,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P010",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 307,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P011",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 316,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P012",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 316,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "DESTRUCTIVE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [],
+      "criteria_failed": [
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P013",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 316,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P014",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 438,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P015",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 440,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P016",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 446,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P017",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 543,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P018",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 544,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P019",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 617,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P020",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 628,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P021",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 683,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P022",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 696,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P023",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 717,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P024",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 720,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P025",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 722,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P026",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 820,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P027",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 823,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P028",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 836,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P029",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 954,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P030",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 966,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P031",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 967,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P032",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 972,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P033",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 1060,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P034",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 1084,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P035",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 1109,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P036",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 1189,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P037",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 1200,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P038",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 1264,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P039",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/modeling_gpt2.py",
+      "line": 1289,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N2",
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N2: single access, not in loop"
+    },
+    {
+      "pattern_id": "P040",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 54,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "SLICE",
+      "loop_depth": 0,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A2",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P041",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 62,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P042",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 62,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P043",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 64,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P044",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 66,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P045",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 66,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P046",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 67,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P047",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 70,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P048",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 72,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    },
+    {
+      "pattern_id": "P049",
+      "file": "/tmp/transformers/src/transformers/models/gpt2/convert_gpt2_original_tf_checkpoint_to_pytorch.py",
+      "line": 73,
+      "shape": null,
+      "shape_source": "dynamic",
+      "dimensions": null,
+      "factors": null,
+      "has_non_power_of_2": null,
+      "access_type": "RANDOM",
+      "loop_depth": 1,
+      "estimated_accesses": "unknown",
+      "criteria_passed": [
+        "A3",
+        "A4"
+      ],
+      "criteria_failed": [
+        "N3"
+      ],
+      "nd_activable": false,
+      "rejection_reason": "N3: shape not statically determinable"
+    }
+  ],
+  "verdict": {
+    "decision": "ARCHIVE",
+    "rationale": "Only 0.0% of shapes have non-power-of-2 factors (threshold: 10%)",
+    "confidence": "HIGH",
+    "recommendation": "ND hypothesis not supported by analyzed code. Archive project."
+  }
+}
